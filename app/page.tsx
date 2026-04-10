@@ -1,15 +1,44 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Sidebar from "@/components/layout/Sidebar";
 import Header from "@/components/layout/Header";
 import MetricCard from "@/components/ui/MetricCard";
 import ChartCard from "@/components/ui/ChartCard";
 import LeadsTable from "@/components/ui/LeadsTable";
 import AddLeadModal from "@/components/ui/AddLeadModal";
+import {
+  collection,
+  getDocs,
+  addDoc,
+  deleteDoc,
+  updateDoc,
+  doc
+} from "firebase/firestore";
+import { db } from "@/lib/firebase";
+
+type NewLead = {
+  name: string;
+  email: string;
+  status: string;
+  value: string;
+};
+type Lead = {
+  id: string;
+  name: string;
+  email: string;
+  status: string;
+  value: string;
+};
 
 export default function Home() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const [editingLead, setEditingLead] =
+    useState<Lead | null>(null);
+
+
+
 
   const metrics = [
     { title: "Total Leads", value: "124" },
@@ -17,26 +46,26 @@ export default function Home() {
     { title: "Pending Tasks", value: "18" },
     { title: "Conversion Rate", value: "32%" },
   ];
-  const [leads, setLeads] = useState([
-    {
-      name: "John Doe",
-      email: "john@example.com",
-      status: "New",
-      value: "$500",
-    },
-    {
-      name: "Sarah Smith",
-      email: "sarah@example.com",
-      status: "Qualified",
-      value: "$1200",
-    },
-    {
-      name: "Michael Brown",
-      email: "michael@example.com",
-      status: "Closed",
-      value: "$3400",
-    },
-  ]);
+  const [leads, setLeads] = useState<Lead[]>([]);
+
+
+  useEffect(() => {
+    const fetchLeads = async () => {
+      const querySnapshot = await getDocs(
+        collection(db, "leads")
+      );
+
+      const firebaseLeads: Lead[] =
+        querySnapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...(doc.data() as Omit<Lead, "id">),
+        }));
+
+      setLeads(firebaseLeads);
+    };
+
+    fetchLeads();
+  }, []);
   return (
     <div className="flex min-h-screen bg-slate-950 text-white">
       <Sidebar />
@@ -55,15 +84,73 @@ export default function Home() {
         </div>
 
         <ChartCard />
-        <LeadsTable leads={leads} />
+        <LeadsTable
+          leads={leads}
+          onDeleteLead={async (id) => {
+            await deleteDoc(doc(db, "leads", id));
+
+            setLeads(
+              leads.filter((lead) => lead.id !== id)
+            );
+          }}
+          onEditLead={(lead) => {
+            setEditingLead(lead);
+            setIsModalOpen(true);
+          }}
+        />
 
         {isModalOpen && (
           <AddLeadModal
-            onClose={() => setIsModalOpen(false)}
-            onAddLead={(newLead) => {
-              setLeads([...leads, newLead]);
+            onClose={() => {
               setIsModalOpen(false);
+              setEditingLead(null);
             }}
+            onAddLead={async (newLead) => {
+              if (editingLead) {
+                await updateDoc(
+                  doc(db, "leads", editingLead.id),
+                  {
+                    name: newLead.name,
+                    email: newLead.email,
+                    status: newLead.status,
+                    value: newLead.value,
+                  }
+                );
+
+                setLeads(
+                  leads.map((l) =>
+                    l.id === editingLead.id
+                      ? {
+                        ...newLead,
+                        id: editingLead.id,
+                      }
+                      : l
+                  )
+                );
+              } else {
+                const docRef = await addDoc(
+                  collection(db, "leads"),
+                  {
+                    name: newLead.name,
+                    email: newLead.email,
+                    status: newLead.status,
+                    value: newLead.value,
+                  }
+                );
+
+                setLeads([
+                  ...leads,
+                  {
+                    ...newLead,
+                    id: docRef.id,
+                  },
+                ]);
+              }
+
+              setIsModalOpen(false);
+              setEditingLead(null);
+            }}
+          editingLead={editingLead}
           />
         )}
       </main>

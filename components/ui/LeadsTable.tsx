@@ -1,15 +1,20 @@
 interface Lead {
-  name: string;
-  email: string;
-  status: string;
-  value: string;
+    id: string;
+    name: string;
+    email: string;
+    status: string;
+    value: string;
 }
 
 interface LeadsTableProps {
-  leads: Lead[];
+    leads: Lead[];
+    onDeleteLead: (id: string) => void;
+    onEditLead: (lead: Lead) => void;
 }
 export default function LeadsTable({
-  leads,
+    leads,
+    onDeleteLead,
+    onEditLead,
 }: LeadsTableProps) {
     return (
         <div className="bg-slate-900 mt-8 p-6 rounded-xl border border-slate-800 shadow-lg">
@@ -52,11 +57,24 @@ export default function LeadsTable({
                             <td>{lead.value}</td>
                             <td>
                                 <div className="flex gap-2">
-                                    <button className="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-lg hover:bg-blue-500/30 transition">
+                                    <button
+                                        onClick={() => onEditLead(lead)}
+                                        className="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-lg hover:bg-blue-500/30 transition"
+                                    >
                                         Edit
                                     </button>
 
-                                    <button className="px-3 py-1 bg-red-500/20 text-red-400 rounded-lg hover:bg-red-500/30 transition">
+                                    <button
+                                        onClick={() => {
+                                            if (
+                                                confirm(
+                                                    "Are you sure you want to delete this lead?"
+                                                )
+                                            ) {
+                                                onDeleteLead(lead.id);
+                                            }
+                                        }}
+                                    >
                                         Delete
                                     </button>
                                 </div>

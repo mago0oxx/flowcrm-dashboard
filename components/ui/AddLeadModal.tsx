@@ -1,5 +1,5 @@
 "use Client";
-import { useState } from "react";
+import { useState , useEffect } from "react";
 
 interface AddLeadModalProps {
     onClose: () => void;
@@ -9,17 +9,39 @@ interface AddLeadModalProps {
         status: string;
         value: string;
     }) => void;
+
+    editingLead?: {
+        name: string;
+        email: string;
+        status: string;
+        value: string;
+    } | null;
 }
 
 export default function AddLeadModal({
     onClose,
     onAddLead,
+    editingLead,
 }: AddLeadModalProps) {
 
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [value, setValue] = useState("");
+    const [name, setName] = useState(editingLead?.name || "");
+    const [email, setEmail] = useState(editingLead?.email || "");
+    const [value, setValue] = useState(editingLead?.value || "");
 
+    // editar y precargar datos anteriores 
+
+    
+    useEffect(() => {
+  if (editingLead) {
+    setName(editingLead.name);
+    setEmail(editingLead.email);
+    setValue(editingLead.value);
+  } else {
+    setName("");
+    setEmail("");
+    setValue("");
+  }
+}, [editingLead]);
 
 
 
@@ -27,7 +49,7 @@ export default function AddLeadModal({
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
             <div className="bg-slate-900 p-8 rounded-xl w-[400px] border border-slate-800">
                 <h2 className="text-2xl font-bold mb-6">
-                    Add New Lead
+                    {editingLead ? "Edit Lead" : "Add New Lead"}
                 </h2>
 
                 <div className="space-y-4">
@@ -72,7 +94,7 @@ export default function AddLeadModal({
                         }
                         className="px-4 py-2 bg-blue-500 rounded-lg"
                     >
-                        Save
+                        {editingLead ? "Update" : "Save"}
                     </button>
                 </div>
             </div>
