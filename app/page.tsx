@@ -32,23 +32,100 @@ type Lead = {
 };
 
 export default function Home() {
+
   const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const [editingLead, setEditingLead] =
-    useState<Lead | null>(null);
-
-
-
-
-  const metrics = [
-    { title: "Total Leads", value: "124" },
-    { title: "Revenue", value: "$12,400" },
-    { title: "Pending Tasks", value: "18" },
-    { title: "Conversion Rate", value: "32%" },
-  ];
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [editingLead, setEditingLead] = useState<Lead | null>(null);
   const [leads, setLeads] = useState<Lead[]>([]);
+  const [sortOption, setSortOption] = useState("none");
 
 
+
+
+
+
+
+
+  const filteredLeads = leads.filter((lead) => {
+    const matchesSearch =
+      lead.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      lead.email.toLowerCase().includes(searchTerm.toLowerCase());
+
+    const matchesStatus =
+      statusFilter === "All" || lead.status === statusFilter;
+
+    return matchesSearch && matchesStatus;
+  });
+
+  const totalLeads = leads.length;
+
+  const totalRevenue = leads.reduce(
+    (sum, lead) =>
+      sum +
+      parseFloat(
+        lead.value.replace("$", "")
+      ),
+    0
+  );
+
+  const pendingLeads = leads.filter(
+    (lead) => lead.status === "New"
+  ).length;
+
+  const conversionRate =
+    totalLeads > 0
+      ? Math.round(
+        (leads.filter(
+          (lead) =>
+            lead.status === "Closed"
+        ).length /
+          totalLeads) *
+        100
+      )
+      : 0;
+  const metrics = [
+    {
+      title: "Total Leads",
+      value: totalLeads.toString(),
+    },
+    {
+      title: "Revenue",
+      value: `$${totalRevenue}`,
+    },
+    {
+      title: "Pending Leads",
+      value: pendingLeads.toString(),
+    },
+    {
+      title: "Conversion Rate",
+      value: `${conversionRate}%`,
+    },
+  ];
+  const sortedLeads = [...filteredLeads].sort((a, b) => {
+    switch (sortOption) {
+      case "value-desc":
+        return (
+          parseFloat(b.value.replace("$", "")) -
+          parseFloat(a.value.replace("$", ""))
+        );
+
+      case "value-asc":
+        return (
+          parseFloat(a.value.replace("$", "")) -
+          parseFloat(b.value.replace("$", ""))
+        );
+
+      case "name-asc":
+        return a.name.localeCompare(b.name);
+
+      case "name-desc":
+        return b.name.localeCompare(a.name);
+
+      default:
+        return 0;
+    }
+  });
   useEffect(() => {
     const fetchLeads = async () => {
       const querySnapshot = await getDocs(
@@ -84,8 +161,44 @@ export default function Home() {
         </div>
 
         <ChartCard />
+
+
+
+
+        <div className="flex gap-4 mb-6 p-8">
+          <input
+            type="text"
+            placeholder="Search by name or email..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            className="p-2 rounded-lg bg-slate-800 text-white w-full"
+          />
+
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="p-2 rounded-lg bg-slate-800 text-white"
+          >
+            <option value="All">All</option>
+            <option value="New">New</option>
+            <option value="Qualified">Qualified</option>
+            <option value="Closed">Closed</option>
+          </select>
+          <select
+            value={sortOption}
+            onChange={(e) => setSortOption(e.target.value)}
+            className="p-2 rounded-lg bg-slate-800 text-white"
+          >
+            <option value="none">Sort</option>
+            <option value="value-desc">Value ↓</option>
+            <option value="value-asc">Value ↑</option>
+            <option value="name-asc">Name A-Z</option>
+            <option value="name-desc">Name Z-A</option>
+          </select>
+        </div>
+
         <LeadsTable
-          leads={leads}
+          leads={sortedLeads}
           onDeleteLead={async (id) => {
             await deleteDoc(doc(db, "leads", id));
 
@@ -150,7 +263,7 @@ export default function Home() {
               setIsModalOpen(false);
               setEditingLead(null);
             }}
-          editingLead={editingLead}
+            editingLead={editingLead}
           />
         )}
       </main>

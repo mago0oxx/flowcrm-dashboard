@@ -16,6 +16,22 @@ export default function LeadsTable({
     onDeleteLead,
     onEditLead,
 }: LeadsTableProps) {
+
+    const getStatusClass = (status: string) => {
+        switch (status) {
+            case "New":
+                return "bg-green-500/30 text-green-400";
+            case "Qualified":
+                return "bg-yellow-500/30 text-yellow-400";
+            case "Closed":
+                return "bg-blue-500/30 text-blue-400";
+            default:
+                return "bg-gray-500/30 text-gray-400";
+        }
+    };
+
+
+
     return (
         <div className="bg-slate-900 mt-8 p-6 rounded-xl border border-slate-800 shadow-lg">
             <h3 className="text-xl font-semibold mb-4">
@@ -43,16 +59,23 @@ export default function LeadsTable({
                             <td className="py-4">{lead.name}</td>
                             <td>{lead.email}</td>
                             <td>
-                                <span
-                                    className={`px-3 py-1 rounded-full text-sm font-medium ${lead.status === "New"
-                                        ? "bg-green-500/20 text-green-400"
-                                        : lead.status === "Qualified"
-                                            ? "bg-yellow-500/20 text-yellow-400"
-                                            : "bg-blue-500/20 text-blue-400"
-                                        }`}
-                                >
-                                    {lead.status}
-                                </span>
+                                {lead.status === "New" && (
+                                    <span className="inline-block px-3 py-1 rounded-full text-sm font-medium bg-green-600 text-white">
+                                        New
+                                    </span>
+                                )}
+
+                                {lead.status === "Qualified" && (
+                                    <span className="inline-block px-3 py-1 rounded-full text-sm font-medium bg-yellow-500 text-black">
+                                        Qualified
+                                    </span>
+                                )}
+
+                                {lead.status === "Closed" && (
+                                    <span className="inline-block px-3 py-1 rounded-full text-sm font-medium bg-blue-600 text-white">
+                                        Closed
+                                    </span>
+                                )}
                             </td>
                             <td>{lead.value}</td>
                             <td>

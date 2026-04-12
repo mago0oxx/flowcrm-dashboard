@@ -1,5 +1,5 @@
 "use Client";
-import { useState , useEffect } from "react";
+import { useState, useEffect } from "react";
 
 interface AddLeadModalProps {
     onClose: () => void;
@@ -27,21 +27,24 @@ export default function AddLeadModal({
     const [name, setName] = useState(editingLead?.name || "");
     const [email, setEmail] = useState(editingLead?.email || "");
     const [value, setValue] = useState(editingLead?.value || "");
+    const [status, setStatus] = useState("New");
 
     // editar y precargar datos anteriores 
 
-    
+
     useEffect(() => {
-  if (editingLead) {
-    setName(editingLead.name);
-    setEmail(editingLead.email);
-    setValue(editingLead.value);
-  } else {
-    setName("");
-    setEmail("");
-    setValue("");
-  }
-}, [editingLead]);
+        if (editingLead) {
+            setName(editingLead.name);
+            setEmail(editingLead.email);
+            setValue(editingLead.value);
+            setStatus(editingLead.status);
+        } else {
+            setName("");
+            setEmail("");
+            setValue("");
+            setStatus("new");
+        }
+    }, [editingLead]);
 
 
 
@@ -73,8 +76,26 @@ export default function AddLeadModal({
                         className="w-full p-3 rounded-lg bg-slate-800"
                         placeholder="Value"
                     />
+                    <select
+                    value={status}
+                    onChange={(e) =>
+                        setStatus(e.target.value)
+                    }
+                    className="w-full p-3 rounded-lg bg-slate-800"
+                >
+                    <option value="New">New</option>
+                    <option value="Qualified">
+                        Qualified
+                    </option>
+                    <option value="Closed">Closed</option>
+                </select> 
+                
                 </div>
+                
+                   
+                
 
+                
                 <div className="flex justify-end gap-3 mt-6">
                     <button
                         onClick={onClose}
@@ -89,7 +110,7 @@ export default function AddLeadModal({
                                 name,
                                 email,
                                 value,
-                                status: "New",
+                                status,
                             })
                         }
                         className="px-4 py-2 bg-blue-500 rounded-lg"
