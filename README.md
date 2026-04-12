@@ -11,7 +11,9 @@ A full-stack CRM dashboard built with Next.js and Firebase, featuring real-time 
 
 ## 🌐 Live Demo
 
-👉 https://flowcrm-dashboard-git-master-daniel-s-projects-722a340e.vercel.app/
+👉 [Try the app here](https://flowcrm-dashboard-...)
+
+No login required — fully functional CRM dashboard.
 
 ---
 
