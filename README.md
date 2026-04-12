@@ -1,36 +1,150 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 FlowCRM Dashboard
 
-## Getting Started
+A modern full-stack CRM dashboard built with **Next.js, React, and Firebase**, designed to manage leads, track sales performance, and provide real-time business insights.
 
-First, run the development server:
+---
+
+## 🌐 Live Demo
+
+👉 https://flowcrm-dashboard-git-master-daniel-s-projects-722a340e.vercel.app/
+
+---
+
+## 📸 Preview
+
+<img width="1200" height="750" alt="descarga" src="https://github.com/user-attachments/assets/bfa29a98-e049-4671-af30-1c59efaa44dc" />
+
+
+---
+
+## ⚙️ Features
+
+### 📊 Dashboard Analytics
+
+* Total Leads
+* Revenue calculation
+* Conversion rate
+* Pending leads tracking
+
+---
+
+### 🧾 Lead Management (CRUD)
+
+* Create new leads
+* Edit existing leads
+* Delete leads
+* Real-time sync with Firebase
+
+---
+
+### 🎯 Lead Status System
+
+* New
+* Qualified
+* Closed
+* Dynamic status badges
+
+---
+
+### 🔍 Search & Filter
+
+* Search by name or email
+* Filter by status
+* Real-time results
+
+---
+
+### 🔽 Sorting
+
+* Sort by value (ascending/descending)
+* Sort by name (A-Z / Z-A)
+
+---
+
+### 🎨 UI/UX
+
+* Clean SaaS-style dashboard
+* Responsive layout
+* Interactive modal system
+* Dynamic badges and components
+
+---
+
+## 🧱 Tech Stack
+
+* **Frontend:** Next.js (React)
+* **Styling:** Tailwind CSS
+* **Backend / Database:** Firebase Firestore
+* **Deployment:** Vercel
+
+---
+
+## 🧠 What I Learned
+
+* Building a full CRUD application with real database
+* Managing global state and component communication
+* Syncing frontend UI with backend (Firebase)
+* Implementing filtering and sorting logic
+* Designing scalable component architecture
+
+---
+
+## 🚀 Getting Started
+
+Clone the project:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/flowcrm-dashboard.git
+cd flowcrm-dashboard
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run locally:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🔐 Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Create a `.env.local` file and add:
 
-## Learn More
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY=your_key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_auth
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_bucket
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender
+NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 💡 Future Improvements
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+* User authentication (Firebase Auth)
+* Multi-user support
+* Drag & drop pipeline (Kanban)
+* Export data (CSV / PDF)
+* Advanced analytics
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 👨‍💻 Author
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built by **Daniel Quijada**
+
+---
+
+## ⭐ If you like this project
+
+Give it a ⭐ on GitHub!
+
+
