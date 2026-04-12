@@ -1,6 +1,6 @@
 # 🚀 FlowCRM Dashboard
 
-A modern full-stack CRM dashboard built with **Next.js, React, and Firebase**, designed to manage leads, track sales performance, and provide real-time business insights.
+A full-stack CRM dashboard built with Next.js and Firebase, featuring real-time lead management, dynamic analytics, filtering, and sorting — designed to simulate a modern SaaS application.
 
 ---
 
